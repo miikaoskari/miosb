@@ -1,14 +1,5 @@
 #include "miosb/platform/aarch64/barrier.h"
-#include "miosb/types.h"
-
-typedef struct
-{
-    u64 regs[31];
-    u64 __pad; /* x30 is stored alone, see entry.S */
-    u64 elr;
-    u64 spsr;
-    u64 sp;
-} pt_regs;
+#include "miosb/platform/aarch64/ptrace.h"
 
 void el1t_64_sync_handler(pt_regs *regs)
 {

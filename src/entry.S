@@ -1,11 +1,11 @@
-.set S_FRAME_SIZE, 288
+#include "miosb/platform/aarch64/ptrace.h"
 
 .macro kernel_ventry, el:req, ht:req, regsize:req, label:req
 .align 7
 b el\el\ht\()_\regsize\()_\label
 .endm // kernel_ventry
 
-.macro	kernel_entry el:req, regsize:req
+.macro kernel_entry el:req, regsize:req
 sub	sp, sp, #S_FRAME_SIZE
 stp	x0, x1, [sp, #16 * 0]
 stp	x2, x3, [sp, #16 * 1]
@@ -41,7 +41,7 @@ stp x21, x22, [sp, #16 * 16]
 str x23, [sp, #16 * 17]
 .endm // kernel_entry
 
-.macro	kernel_exit
+.macro kernel_exit
 // load pc, pstate and sp
 ldp x21, x22, [sp, #16 * 16]
 msr elr_el1, x21
