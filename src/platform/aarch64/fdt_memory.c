@@ -52,6 +52,7 @@ static void add_reserved_memory_region(u64 start, size_t size, mem_region_t *out
 {
     out[*count].base = start;
     out[*count].size = size;
+    (*count)++;
 }
 
 /* memory@40000000 {
