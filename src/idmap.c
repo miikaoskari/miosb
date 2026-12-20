@@ -1,3 +1,5 @@
+#include <malgos/allocators/arena.h>
+
 #include "miosb/bits.h"
 #include "miosb/idmap.h"
 #include "miosb/platform/aarch64/mmu.h"
@@ -6,9 +8,6 @@
 #include "miosb/types.h"
 #include "miosb/platform/aarch64/barrier.h"
 #include "miosb/regions.h"
-
-#include <malgos/allocators/arena.h>
-#include <stdbool.h>
 
 #define GRANULE_SIZE 4096UL
 #define TABLE_ENTRIES_COUNT 512

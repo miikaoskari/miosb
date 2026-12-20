@@ -1,6 +1,9 @@
 #include "miosb/driver.h"
+
 #include <libfdt.h>
-#include <log.h>
+#include <string.h>
+
+#include "miosb/log.h"
 
 const driver_t *find_driver(void *fdt, const int node);
 

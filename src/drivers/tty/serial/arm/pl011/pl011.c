@@ -1,4 +1,9 @@
+#include <stddef.h>
+
 #include "miosb/driver.h"
+
+int pl011_probe(device_t* dev);
+void pl011_driver_init(device_t* dev);
 
 int pl011_probe(device_t* dev)
 {

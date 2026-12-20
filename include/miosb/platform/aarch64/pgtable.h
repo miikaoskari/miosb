@@ -1,9 +1,10 @@
 #ifndef PGTABLE_H
 #define PGTABLE_H
 
+#include <stdbool.h>
+
 #include "miosb/bits.h"
 #include "miosb/types.h"
-#include <stdbool.h>
 
 #define PTE_TYPE_MASK GENMASK(1, 0)
 #define PTE_TYPE_TABLE UL(0b11)

@@ -1,12 +1,13 @@
 #include <libfdt.h>
+
 #include "miosb/platform/aarch64/barrier.h"
-#include <platform/aarch64/fdt_memory.h>
-#include <stdint.h>
 #include "miosb/driver.h"
 #include "miosb/memory.h"
 #include "miosb/log.h"
 #include "miosb/types.h"
 #include "miosb/idmap.h"
+#include "miosb/platform/aarch64/fdt_memory.h"
+#include "miosb/platform/aarch64/pgtable.h"
 
 volatile u8 *uart = (u8 *) 0x09000000;
 

@@ -1,7 +1,10 @@
 #include "miosb/platform/aarch64/fdt_memory.h"
+
+#include <libfdt.h>
+#include <stddef.h>
+
 #include "miosb/regions.h"
 #include "miosb/types.h"
-#include <libfdt.h>
 
 static void fdt_add_memory_region(void* fdt, int node, int parent, mem_region_t *out, int *count);
 static void add_reserved_memory_region(u64 start, size_t size, mem_region_t *out, int *count);

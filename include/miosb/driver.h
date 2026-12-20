@@ -2,6 +2,7 @@
 #define DRIVER_H
 
 #include <libfdt.h>
+#include <stdint.h>
 
 #define MAX_DRIVERS 64
 #define MAX_DEVICE_REGIONS 8

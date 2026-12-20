@@ -1,6 +1,8 @@
 #ifndef SYSREG_H
 #define SYSREG_H
 
+#include "miosb/types.h"
+
 #define __stringify(x) #x
 #define read_sysreg(r) ({                                  \
     u64 __val;                                             \

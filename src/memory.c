@@ -1,4 +1,7 @@
 #include "miosb/memory.h"
+
+#include <stddef.h>
+
 #include "miosb/string.h"
 #include "miosb/types.h"
 

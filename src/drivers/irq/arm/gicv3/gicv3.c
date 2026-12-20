@@ -1,3 +1,5 @@
+#include <stddef.h>
+
 #include "miosb/driver.h"
 
 int gicv3_probe(device_t *dev)
