@@ -45,8 +45,7 @@ static void fdt_add_memory_region(void* fdt, int node, int parent, mem_region_t 
 
         out[*count].base = read_cells(reg + i, address_cells);
         out[*count].size = size;
-        enum mem_kind kind = MEM_USABLE;
-        out[*count].kind = kind;
+        out[*count].kind = MEM_USABLE;
         (*count)++;
     }
 }
