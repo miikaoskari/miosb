@@ -13,21 +13,12 @@
 struct device_s;
 struct driver_s;
 
-typedef enum device_type_enum {
-    DRIVER_TYPE_SERIAL,
-    DRIVER_TYPE_IRQ,
-    DRIVER_TYPE_BLOCK,
-} device_type_t;
-
 typedef struct driver_s
 {
-    void (*init)(struct device_s *dev);
     const char *name;
     const char *const *compatible; /* must be null terminated */
-
+    int (*init)(struct device_s *dev);
     int (*probe)(struct device_s *dev);
-
-    device_type_t type;
 } driver_t;
 
 extern driver_t __drivers_start;

@@ -19,5 +19,4 @@ DECLARE_DRIVER driver_t gicv3_driver = {
     .name = "gic-v3",
     .compatible = COMPATIBLE("arm,gic-v3"),
     .probe = gicv3_probe,
-    .type = DRIVER_TYPE_IRQ,
 };

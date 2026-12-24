@@ -20,5 +20,4 @@ DECLARE_DRIVER driver_t pl011_driver = {
     .name = "pl011",
     .compatible = COMPATIBLE("arm,pl011"),
     .probe = pl011_probe,
-    .type = DRIVER_TYPE_SERIAL,
 };
