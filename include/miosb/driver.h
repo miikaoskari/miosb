@@ -6,7 +6,9 @@
 
 #define MAX_DRIVERS 64
 #define MAX_DEVICE_REGIONS 8
-#define ASSING_DRIVER __attribute__((used, section(".drivers")))
+#define DECLARE_DRIVER __attribute__((used, section(".drivers")))
+
+#define COMPATIBLE(...) (const char *const[]) {__VA_ARGS__, NULL}
 
 struct device_s;
 struct driver_s;
