@@ -2,16 +2,18 @@
 
 #include "miosb/driver.h"
 
+int gicv3_probe(device_t *dev);
+int gicv3_driver_init(device_t *dev);
+
 int gicv3_probe(device_t *dev)
 {
     return 0;
 }
 
-
-void gicv3_driver_init(device_t *dev)
+int gicv3_driver_init(device_t *dev)
 {
     // enables gic cpu -> gicc_ctlr_b group 0
-    return;
+    return 0;
 }
 
 DECLARE_DRIVER driver_t gicv3_driver = {

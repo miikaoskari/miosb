@@ -3,16 +3,16 @@
 #include "miosb/driver.h"
 
 int pl011_probe(device_t* dev);
-void pl011_driver_init(device_t* dev);
+int pl011_driver_init(device_t* dev);
 
 int pl011_probe(device_t* dev)
 {
     return 0;
 }
 
-void pl011_driver_init(device_t* dev)
+int pl011_driver_init(device_t* dev)
 {
-    return;
+    return 0;
 }
 
 DECLARE_DRIVER driver_t pl011_driver = {
