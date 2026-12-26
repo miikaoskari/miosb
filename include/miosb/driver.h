@@ -10,16 +10,16 @@
 
 #define COMPATIBLE(...) (const char *const[]) {__VA_ARGS__, NULL}
 
-struct device_s;
-struct driver_s;
+typedef struct device_s device_t;
+typedef struct driver_s driver_t;
 
-typedef struct driver_s
+struct driver_s
 {
     const char *name;
     const char *const *compatible; /* must be null terminated */
     int (*init)(struct device_s *dev);
     int (*probe)(struct device_s *dev);
-} driver_t;
+};
 
 extern driver_t __drivers_start;
 extern driver_t __drivers_end;
@@ -27,7 +27,7 @@ extern driver_t __drivers_end;
 #define FOR_EACH_DRIVER(driver) \
     for (driver_t *(driver) = &(__drivers_start); driver < &(__drivers_end); ++driver)
 
-typedef struct device_s
+struct device_s
 {
     const char *name;
     const char *compatible;
@@ -41,7 +41,7 @@ typedef struct device_s
     void *data;
 
     const driver_t *driver;
-} device_t;
+};
 
 void register_all_drivers(void);
 void probe_all_drivers_from_fdt(void *fdt);
