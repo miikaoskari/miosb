@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "miosb/log.h"
+#include "miosb/dt.h"
 
 const driver_t *find_driver(void *fdt, const int node);
 
@@ -44,43 +45,18 @@ void probe_all_drivers_from_fdt(void *fdt)
     int node_offset = 0;
     int depth = 0;
 
-    int size_cells = fdt_size_cells(fdt, node_offset);
-    int address_cells = fdt_address_cells(fdt, node_offset);
-
-    /* walk through the device tree
-     * non-recursive for now */
+    /* walk through the device tree, non-recursive for now */
     while (node_offset >= 0)
     {
         const driver_t *driver = find_driver(fdt, node_offset);
 
         if (driver)
         {
-            int len;
-
             device_t device = {0};
 
             device.name = fdt_get_name(fdt, node_offset, NULL);
 
-            const fdt32_t *reg = fdt_getprop(fdt, node_offset, "reg", &len);
-
-            if (reg && len > 0)
-            {
-                /* we have high 32 bits at location 0 and low 32 bits at location 1 */
-
-                uint64_t addr = 0;
-                for (int i = 0; i < address_cells; i++)
-                {
-                    addr = (addr << 32) | fdt32_to_cpu(reg[i]);
-                }
-                // device.reg_base = addr;
-
-                uint64_t size = 0;
-                for (int i = 0; i < size_cells; i++)
-                {
-                    size = (size << 32) | fdt32_to_cpu(reg[address_cells + i]);
-                }
-                // device.reg_size = size;
-            }
+            dt_read_reg(fdt, node_offset, MAX_DEVICE_REGIONS, device.regions, &device.region_count);
 
             driver->init(&device);
         }
@@ -88,4 +64,3 @@ void probe_all_drivers_from_fdt(void *fdt)
         node_offset = fdt_next_node(fdt, node_offset, &depth);
     }
 }
-

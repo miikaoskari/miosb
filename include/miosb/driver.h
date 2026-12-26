@@ -3,6 +3,7 @@
 
 #include <libfdt.h>
 #include <stdint.h>
+#include "miosb/dt.h"
 
 #define MAX_DRIVERS 64
 #define MAX_DEVICE_REGIONS 8
@@ -32,8 +33,7 @@ struct device_s
     const char *name;
     const char *compatible;
 
-    uintptr_t reg_base[MAX_DEVICE_REGIONS];
-    uintptr_t reg_size[MAX_DEVICE_REGIONS];
+    region_t regions[MAX_DEVICE_REGIONS];
     int region_count;
 
     int irq;
