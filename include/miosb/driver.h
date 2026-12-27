@@ -3,7 +3,7 @@
 
 #include <libfdt.h>
 #include <stdint.h>
-#include "miosb/dt.h"
+#include "miosb/regions.h"
 
 #define MAX_DRIVERS 64
 #define MAX_DEVICE_REGIONS 8

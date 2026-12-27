@@ -9,22 +9,16 @@
 extern char __kernel_start[];
 extern char __kernel_end[];
 
-enum mem_kind {
-    MEM_USABLE,
-    MEM_MMIO,
-    MEM_KERNEL,
-    MEM_DTB
+typedef struct region_s region_t;
+
+struct region_s {
+    u64 base;
+    u64 size;
 };
 
-typedef struct {
-    u64 base;
-    size_t size;
-    enum mem_kind kind;
-} mem_region_t;
-
-extern mem_region_t g_mem_regions[MAX_MEMORY_REGIONS];
+extern region_t g_mem_regions[MAX_MEMORY_REGIONS];
 extern int g_mem_region_count;
-extern mem_region_t g_mem_reserved_regions[MAX_MEMORY_REGIONS];
+extern region_t g_mem_reserved_regions[MAX_MEMORY_REGIONS];
 extern int g_mem_reserved_region_count;
 
 static inline uptr kernel_start(void) { return (uptr)__kernel_start; }

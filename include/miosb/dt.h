@@ -10,6 +10,7 @@
 
 /* Includes */
 #include "miosb/types.h"
+#include "miosb/regions.h"
 #include <libfdt.h>
 
 
@@ -18,12 +19,7 @@
 
 
 /* Types */
-typedef struct region_s region_t;
 
-struct region_s {
-    u64 base;
-    u64 size;
-};
 
 
 /* Global variables */
