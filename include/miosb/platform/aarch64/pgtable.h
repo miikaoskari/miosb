@@ -6,6 +6,23 @@
 #include "miosb/bits.h"
 #include "miosb/types.h"
 
+#define GRANULE_SIZE 4096UL
+#define TABLE_ENTRIES_COUNT 512
+
+#define PAGE_SHIFT 12
+#define TABLE_SHIFT 9
+#define PTRS_PER_TABLE (1 << TABLE_SHIFT)
+
+#define L1_SHIFT (PAGE_SHIFT + 2 * TABLE_SHIFT) /* 30 — 1GB per entry */
+#define L2_SHIFT (PAGE_SHIFT + TABLE_SHIFT)     /* 21 — 2MB per entry */
+#define L3_SHIFT PAGE_SHIFT                     /* 12 — 4KB per entry */
+
+#define L1_IDX(va) (((va) >> L1_SHIFT) & (TABLE_ENTRIES_COUNT - 1))
+#define L2_IDX(va) (((va) >> L2_SHIFT) & (TABLE_ENTRIES_COUNT - 1))
+#define L3_IDX(va) (((va) >> L3_SHIFT) & (TABLE_ENTRIES_COUNT - 1))
+
+#define PTE_ADDR_MASK (~(u64)(GRANULE_SIZE - 1))
+
 #define PTE_TYPE_MASK GENMASK(1, 0)
 #define PTE_TYPE_TABLE UL(0b11)
 #define PTE_TYPE_BLOCK UL(0b01)
@@ -48,5 +65,12 @@ static inline u64 pte_page(u64 pa, unsigned attridx, bool exec)
         d |= PTE_XN_OR_UXN | PTE_PXN;
     return d;
 }
+
+extern u64 *l1_table;
+
+u64 *pgtable_alloc(void);
+
+/* Maps [start, end) into the identity map, growing the page-table pool as needed. */
+void map_region(u64 start, u64 end, unsigned attridx, bool exec);
 
 #endif // PGTABLE_H

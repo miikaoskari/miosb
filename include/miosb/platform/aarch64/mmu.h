@@ -1,4 +1,8 @@
+#ifndef MIOSB_MMU_H
+#define MIOSB_MMU_H
+
 #include "miosb/bits.h"
+#include "miosb/types.h"
 
 /* D10.2.100 SCTLR_EL1, System Control Register (EL1) */
 #define SCTLR_EL1_M BIT(0)
@@ -45,3 +49,8 @@
 #define TTBR0_EL1_ASID_MASK GENMASK(63, 48)
 #define TTBR0_EL1_BADDR_MASK GENMASK(47, 1)
 #define TTBR0_EL1_CNP BIT(0)
+
+void enable_mmu(u64 t0sz, u64 ips);
+u64 read_aa64mmfr0_parange(void);
+
+#endif // MIOSB_MMU_H
